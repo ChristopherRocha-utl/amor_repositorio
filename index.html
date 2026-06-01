@@ -1,0 +1,516 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para mi amor — Sonic edition</title>
+  <link rel="icon" href="favicon.ico" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/diseño.css" />
+</head>
+<body class="sonic-page">
+  <div id="backgroundLayerA" class="background-layer"></div>
+  <div id="backgroundLayerB" class="background-layer hidden"></div>
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+  <div id="loveLetterOverlay" class="love-letter-overlay hidden" aria-hidden="true">
+    <article class="love-letter" role="dialog" aria-modal="true" aria-labelledby="loveLetterTitle">
+      <button id="closeLoveLetter" class="letter-close" type="button" aria-label="Cerrar carta">×</button>
+      <span class="letter-stamp">Carta especial</span>
+      <h2 id="loveLetterTitle">Para ti</h2>
+      <img id="loveLetterImage" class="love-letter-image" src="images/OIP (1).jpg" alt="Imagen decorativa de la carta" />
+      <p id="loveLetterText">Eres mi parte favorita de esta aventura.</p>
+      <button id="nextLoveLetter" class="btn btn-accent small" type="button">Otra carta</button>
+    </article>
+  </div>
+  <div id="loveFinaleOverlay" class="love-finale-overlay hidden" aria-hidden="true">
+    <article class="love-finale" role="dialog" aria-modal="true" aria-labelledby="loveFinaleTitle">
+      <button id="closeLoveFinale" class="letter-close" type="button" aria-label="Cerrar sorpresa">×</button>
+      <span class="letter-stamp">Latido máximo</span>
+      <h2 id="loveFinaleTitle">Sorpresa desbloqueada</h2>
+      <p>
+        Llegaste al 100% de mi corazón. Esta página acaba de guardar una promesa:
+        cada vez que vuelvas, quiero que recuerdes que eres mi aventura favorita.
+      </p>
+      <div class="finale-collage" aria-hidden="true">
+        <img src="images/OIP (14).jpg" alt="" />
+        <img src="images/shared image (35).jpg" alt="" />
+        <img src="images/OIP (1).jpg" alt="" />
+      </div>
+      <button id="finaleLetterBtn" class="btn btn-accent" type="button">Abrir carta final</button>
+    </article>
+  </div>
+
+  <div class="page-shell">
+    <header class="hero card">
+      <div class="hero-copy">
+        <div class="hero-badge">SONIC · LOVE BOOST · PARA TI</div>
+        <p class="hero-kicker">Una carta jugable, brillante y hecha con el corazón</p>
+        <h1>Mi amor, esta página corre a la velocidad de lo mucho que te amo</h1>
+        <p class="hero-text">
+          La rehice para que se sienta viva de verdad: aquí hay Sonic, Shadow, recuerdos, música, anillos,
+          escenas bonitas y pequeños detalles pensados para que sonría cada vez que entre.
+        </p>
+
+        <div class="hero-pills">
+          <span>💙 Sonic vibes</span>
+          <span>🖤 Shadow mood</span>
+          <span>🌟 Sonadow</span>
+          <span>💌 Hecha para enamorar</span>
+        </div>
+
+        <div class="page-badges">
+          <div class="badge-item"><span>💙 Sonic</span></div>
+          <div class="badge-item"><span>🖤 Shadow</span></div>
+        </div>
+
+        <div class="hero-actions">
+          <button id="ringBtn" class="btn btn-ring">Lanzar anillos</button>
+          <button id="spinDashBtn" class="btn btn-primary">Spin Dash</button>
+          <button id="surpriseStageBtn" class="btn btn-secondary">Sorpresa</button>
+          <button id="audioToggle" class="btn btn-accent">Música</button>
+        </div>
+
+        <div id="audioStatus" class="audio-status">Ahora reproduciendo: —</div>
+      </div>
+
+      <div class="hero-stage">
+        <div class="stage-frame">
+          <div class="stage-label" id="stageLabel">Escena Sonic</div>
+          <img
+            id="stageImage"
+            src="images/d9fre0k-e5b007f1-835c-4e63-a82e-1b2111b9bc7c.gif"
+            alt="Sonic animado"
+            class="stage-image"
+          />
+          <p id="stageCaption" class="stage-caption">
+            Sonic abre esta historia con energía, ternura y color.
+          </p>
+        </div>
+
+        <div class="hero-switches">
+          <button id="useSpriteBtn" class="btn btn-primary small">Sonic</button>
+          <button id="useShadowBtn" class="btn btn-secondary small">Shadow</button>
+          <button id="cycleStageBtn" class="btn btn-ring small">Sorpresa</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="content-grid">
+      <section class="card love-card">
+        <div class="section-heading">
+          <h2>Tu historia en chispas</h2>
+          <p>Todo aquí está hecho para recordarte lo preciosa que eres para mí.</p>
+        </div>
+
+        <div id="dedicationText" class="message-box">
+          Pulsa “Revelar carta” para descubrir una dedicatoria especial.
+        </div>
+
+        <div class="love-meter">
+          <div class="love-meter-top">
+            <span>Latido Sonic</span>
+            <strong id="loveMeterText">0%</strong>
+          </div>
+          <div class="meter-track" aria-hidden="true">
+            <div id="loveMeterFill" class="meter-fill"></div>
+          </div>
+        </div>
+
+        <div id="loveFinaleBanner" class="love-finale-banner hidden">
+          <strong>Latido máximo desbloqueado</strong>
+          <span>Hay una sorpresa especial esperándote.</span>
+        </div>
+
+        <div class="reveal-block">
+          <button id="revealBtn" class="btn btn-accent">Revelar carta</button>
+          <button id="popupLetterBtn" class="btn btn-secondary">Carta emergente</button>
+        </div>
+
+        <div class="spark-grid">
+          <article class="spark-card">
+            <h3>Tu risa</h3>
+            <p>Es la luz que vuelve todo más bonito, como si cada escena encontrara su color.</p>
+          </article>
+          <article class="spark-card">
+            <h3>Tu manera de ser</h3>
+            <p>Me inspira ternura, cariño y ganas de hacerte un mundo entero en esta página.</p>
+          </article>
+          <article class="spark-card">
+            <h3>Lo que siento por ti</h3>
+            <p>Es constante, suave y enorme; como una canción que nunca deja de acompañarnos.</p>
+          </article>
+        </div>
+
+        <div class="secret-love-panel">
+          <div>
+            <strong>Sorpresas de amor</strong>
+            <span>Pequeños botones para regalarle un detalle distinto cada vez.</span>
+          </div>
+          <div class="secret-love-actions">
+            <button class="btn btn-primary small love-action" type="button" data-love-action="hug">Abrazo</button>
+            <button class="btn btn-ring small love-action" type="button" data-love-action="promise">Promesa</button>
+            <button class="btn btn-secondary small love-action" type="button" data-love-action="star">Estrella</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card interactive-card">
+        <div class="section-heading">
+          <h2>Panel interactivo</h2>
+          <p>Pequeñas acciones que hacen que la página se sienta viva.</p>
+        </div>
+
+        <div class="control-grid">
+          <article class="control-panel">
+            <h3>Velocidad</h3>
+            <p>Activa el impulso y mira cómo sube la energía.</p>
+            <div class="speedometer">
+              <div id="speedFill" class="speed-fill"></div>
+              <span id="speedText">0%</span>
+            </div>
+          </article>
+
+          <article class="control-panel">
+            <h3>Anillos</h3>
+            <p>Cada anillo suma cariño y hace aparecer una sorpresa.</p>
+            <div class="stat-label">Anillos recogidos: <strong id="ringCount">0</strong></div>
+          </article>
+
+          <article class="control-panel">
+            <h3>Modo Sonic</h3>
+            <p>Prueba una atmósfera nocturna más profunda y elegante.</p>
+            <button id="themeToggle" class="btn btn-secondary">Modo nocturno</button>
+          </article>
+
+          <article class="control-panel">
+            <h3>Recuerdos que brillan</h3>
+            <p>La experiencia cambia de escena para que nunca se sienta vacía.</p>
+            <div class="mini-notes">
+              <span>✨ Sonic</span>
+              <span>🖤 Shadow</span>
+              <span>💌 Romance</span>
+              <span>🌙 Sonadow</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="card game-card">
+        <div class="section-heading">
+          <h2>Juego de anillos</h2>
+          <p>Haz clic en los anillos que aparecen antes de que termine el tiempo para ganar puntos.</p>
+        </div>
+
+        <div class="game-panel">
+          <div class="game-meta">
+            <div>Puntaje: <strong id="gameScore">0</strong></div>
+            <div>Tiempo: <strong id="gameTimer">20</strong>s</div>
+            <button id="startGameBtn" class="btn btn-ring">Iniciar juego</button>
+          </div>
+
+          <div id="gameBoard" class="game-board">
+            <div id="gameTarget" class="game-target" title="Haz clic aquí"></div>
+            <p class="game-hint">Haz clic en los anillos dorados para sumar cariño y velocidad.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card oracle-game-card">
+        <div class="section-heading">
+          <h2>Oráculo de recuerdos</h2>
+          <p>Elige tres cartas visuales y deja que la página arme una lectura bonita para ti.</p>
+        </div>
+
+        <div class="oracle-panel">
+          <div class="game-meta">
+            <div>Cartas elegidas: <strong id="oracleCount">0</strong>/3</div>
+            <div>Lectura: <strong id="oracleMood">Esperando</strong></div>
+            <button id="resetOracleBtn" class="btn btn-secondary">Reiniciar cartas</button>
+          </div>
+
+          <div id="oracleBoard" class="oracle-board">
+            <button class="oracle-card" type="button" data-oracle="0">
+              <span class="oracle-back">?</span>
+            </button>
+            <button class="oracle-card" type="button" data-oracle="1">
+              <span class="oracle-back">?</span>
+            </button>
+            <button class="oracle-card" type="button" data-oracle="2">
+              <span class="oracle-back">?</span>
+            </button>
+            <button class="oracle-card" type="button" data-oracle="3">
+              <span class="oracle-back">?</span>
+            </button>
+            <button class="oracle-card" type="button" data-oracle="4">
+              <span class="oracle-back">?</span>
+            </button>
+            <button class="oracle-card" type="button" data-oracle="5">
+              <span class="oracle-back">?</span>
+            </button>
+          </div>
+
+          <p id="oracleResult" class="oracle-result">Escoge tres cartas para descubrir un mensaje secreto.</p>
+        </div>
+      </section>
+
+      <section class="card memory-game-card">
+        <div class="section-heading">
+          <h2>Secuencia del corazón</h2>
+          <p>Mira la combinación de luces, repítela en orden y sube de nivel con cada ronda.</p>
+        </div>
+
+        <div class="sequence-panel">
+          <div class="game-meta">
+            <div>Nivel: <strong id="sequenceLevel">0</strong></div>
+            <div>Aciertos: <strong id="sequenceScore">0</strong></div>
+            <button id="startSequenceBtn" class="btn btn-primary">Iniciar secuencia</button>
+          </div>
+
+          <div id="sequenceBoard" class="sequence-board" aria-label="Juego de memoria de amor">
+            <button class="sequence-pad blue" type="button" data-pad="0">Sonic</button>
+            <button class="sequence-pad pink" type="button" data-pad="1">Amor</button>
+            <button class="sequence-pad yellow" type="button" data-pad="2">Anillo</button>
+            <button class="sequence-pad green" type="button" data-pad="3">Hill</button>
+          </div>
+
+          <p id="sequenceStatus" class="sequence-status">Pulsa iniciar y memoriza las luces.</p>
+        </div>
+      </section>
+
+      <section class="card gallery-story-card">
+        <div class="section-heading">
+          <h2>Galería de recuerdos</h2>
+          <p>Toca una imagen para verla grande y cambiar la energía de la página.</p>
+        </div>
+
+        <div class="featured-frame">
+          <img
+            id="galleryPreview"
+            src="images/shared image (31).jpg"
+            alt="Vista destacada de la galería"
+            class="featured-image"
+          />
+          <div class="carousel-controls">
+            <button id="carouselPrev" class="btn btn-secondary small">‹</button>
+            <button id="carouselNext" class="btn btn-secondary small">›</button>
+          </div>
+          <div class="featured-caption">
+            <strong id="galleryTitle">Sonic y tu esencia</strong>
+            <p id="galleryCaption">Una imagen para cambiar la energía del escenario.</p>
+          </div>
+        </div>
+
+        <div class="memory-grid">
+          <button class="memory-card" type="button" data-src="images/OIP.jpg" data-title="Sonic x Shadow" data-caption="Un abrazo que hace brillar la página entera.">
+            <img src="images/OIP.jpg" alt="Recuerdo Sonadow" loading="lazy" />
+            <span>Sonadow</span>
+          </button>
+          <button class="memory-card" type="button" data-src="images/OIP (7).jpg" data-title="Mirada compartida" data-caption="Un momento íntimo entre Sonic y Shadow.">
+            <img src="images/OIP (7).jpg" alt="Recuerdo Sonadow" loading="lazy" />
+            <span>Mirada</span>
+          </button>
+          <button class="memory-card" type="button" data-src="images/OIP (8).jpg" data-title="Brisa Sonadow" data-caption="Una escena suave para el corazón.">
+            <img src="images/OIP (8).jpg" alt="Recuerdo Sonadow" loading="lazy" />
+            <span>Brisa</span>
+          </button>
+          <button class="memory-card" type="button" data-src="images/OIP (3).jpg" data-title="Noche de velocidad" data-caption="Sonic y Shadow iluminan la noche.">
+            <img src="images/OIP (3).jpg" alt="Recuerdo Sonadow" loading="lazy" />
+            <span>Noche</span>
+          </button>
+          <button class="memory-card" type="button" data-src="images/OIP (4).jpg" data-title="Sombras brillantes" data-caption="Un estilo oscuro y cálido para la carta.">
+            <img src="images/OIP (4).jpg" alt="Recuerdo Sonadow" loading="lazy" />
+            <span>Sombras</span>
+          </button>
+          <button class="memory-card" type="button" data-src="images/OIP (5).jpg" data-title="Corazones veloces" data-caption="Una escena para recordar que somos más.">
+            <img src="images/OIP (5).jpg" alt="Recuerdo Sonadow" loading="lazy" />
+            <span>Corazón</span>
+          </button>
+          <button class="memory-card" type="button" data-src="images/OIP (6).jpg" data-title="Cielo Sonadow" data-caption="Una atmósfera suave para soñar.">
+            <img src="images/OIP (6).jpg" alt="Recuerdo Sonadow" loading="lazy" />
+            <span>Cielo</span>
+          </button>
+          <button class="memory-card" type="button" data-src="images/OIP (9).jpg" data-title="Destino" data-caption="Un recuerdo que se siente eterno.">
+            <img src="images/OIP (9).jpg" alt="Recuerdo Sonadow" loading="lazy" />
+            <span>Destino</span>
+          </button>
+          <button class="memory-card" type="button" data-src="images/shared image (31).jpg" data-title="Sonic y tu esencia" data-caption="Una imagen para cambiar la energía del escenario.">
+            <img src="images/shared image (31).jpg" alt="Recuerdo Sonadow" loading="lazy" />
+            <span>Esencia</span>
+          </button>
+          <button class="memory-card" type="button" data-src="images/shared image (32).jpg" data-title="Recuerdo brillante" data-caption="Un detalle visual para llenar la página de cariño.">
+            <img src="images/shared image (32).jpg" alt="Recuerdo Sonadow" loading="lazy" />
+            <span>Brillo</span>
+          </button>
+          <button class="memory-card" type="button" data-src="images/shared image (33).jpg" data-title="Momento especial" data-caption="Otra escena para que ningún rincón se sienta vacío.">
+            <img src="images/shared image (33).jpg" alt="Recuerdo Sonadow" loading="lazy" />
+            <span>Especial</span>
+          </button>
+          <button class="memory-card" type="button" data-src="images/OIP (1).jpg" data-title="Mirada suave" data-caption="Una imagen nueva para que la historia tenga más rincones bonitos.">
+            <img src="images/OIP (1).jpg" alt="Recuerdo Sonadow" loading="lazy" />
+            <span>Suave</span>
+          </button>
+          <button class="memory-card" type="button" data-src="images/OIP (2).jpg" data-title="Energía azul" data-caption="Un destello extra para la página y para tu corazón.">
+            <img src="images/OIP (2).jpg" alt="Recuerdo Sonadow" loading="lazy" />
+            <span>Energía</span>
+          </button>
+          <button class="memory-card" type="button" data-src="images/OIP (10).jpg" data-title="Carta secreta" data-caption="Una escena que se siente como un mensaje escondido.">
+            <img src="images/OIP (10).jpg" alt="Recuerdo Sonadow" loading="lazy" />
+            <span>Secreto</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="card gallery-card">
+        <div class="section-heading">
+          <h2>Galería viva</h2>
+          <p>Toques visuales para que la página no se sienta estática ni aburrida.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <button class="gallery-item" type="button" data-src="images/shared image (31).jpg" data-title="Sonic y tu esencia" data-caption="Una imagen para cambiar la energía del escenario.">
+            <img src="images/shared image (31).jpg" alt="Imagen de la galería 1" loading="lazy" />
+          </button>
+          <button class="gallery-item" type="button" data-src="images/shared image (32).jpg" data-title="Recuerdo brillante" data-caption="Un detalle visual para llenar la página de cariño.">
+            <img src="images/shared image (32).jpg" alt="Imagen de la galería 2" loading="lazy" />
+          </button>
+          <button class="gallery-item" type="button" data-src="images/shared image (33).jpg" data-title="Momento especial" data-caption="Otra escena para que ningún rincón se sienta vacío.">
+            <img src="images/shared image (33).jpg" alt="Imagen de la galería 3" loading="lazy" />
+          </button>
+          <button class="gallery-item" type="button" data-src="images/OIP.jpg" data-title="El abrazo fanart" data-caption="Un rincón visual para sentirte cerca.">
+            <img src="images/OIP.jpg" alt="Imagen de la galería fanart" loading="lazy" />
+          </button>
+          <button class="gallery-item" type="button" data-src="images/OIP (8).jpg" data-title="Brisa verde" data-caption="Un momento suave para tu vista.">
+            <img src="images/OIP (8).jpg" alt="Imagen de la galería 3" loading="lazy" />
+          </button>
+          <button class="gallery-item" type="button" data-src="images/OIP (3).jpg" data-title="Noche tranquila" data-caption="Una belleza nocturna para relajarse.">
+            <img src="images/OIP (3).jpg" alt="Imagen de la galería 4" loading="lazy" />
+          </button>
+          <button class="gallery-item" type="button" data-src="images/shared image (34).jpg" data-title="Velocidad y ternura" data-caption="Todo corre, pero este amor se queda.">
+            <img src="images/shared image (34).jpg" alt="Imagen de la galería 5" loading="lazy" />
+          </button>
+          <button class="gallery-item" type="button" data-src="images/shared image (35).jpg" data-title="Sonrisa desbloqueada" data-caption="Una imagen para recordar que eres mi favorita.">
+            <img src="images/shared image (35).jpg" alt="Imagen de la galería 6" loading="lazy" />
+          </button>
+          <button class="gallery-item" type="button" data-src="images/shared image (36).jpg" data-title="Final feliz" data-caption="La historia siempre termina contigo.">
+            <img src="images/shared image (36).jpg" alt="Imagen de la galería 7" loading="lazy" />
+          </button>
+          <button class="gallery-item" type="button" data-src="images/OIP (12).jpg" data-title="Luz nocturna" data-caption="Una escena suave para quedarse viendo.">
+            <img src="images/OIP (12).jpg" alt="Imagen de la galería 8" loading="lazy" />
+          </button>
+          <button class="gallery-item" type="button" data-src="images/OIP (1).jpg" data-title="Mirada suave" data-caption="Una imagen nueva para que la historia tenga más rincones bonitos.">
+            <img src="images/OIP (1).jpg" alt="Imagen de la galería 9" loading="lazy" />
+          </button>
+          <button class="gallery-item" type="button" data-src="images/OIP (2).jpg" data-title="Energía azul" data-caption="Un destello extra para la página y para tu corazón.">
+            <img src="images/OIP (2).jpg" alt="Imagen de la galería 10" loading="lazy" />
+          </button>
+          <button class="gallery-item" type="button" data-src="images/OIP (10).jpg" data-title="Carta secreta" data-caption="Una escena que se siente como un mensaje escondido.">
+            <img src="images/OIP (10).jpg" alt="Imagen de la galería 11" loading="lazy" />
+          </button>
+          <button class="gallery-item" type="button" data-src="images/OIP (11).jpg" data-title="Promesa brillante" data-caption="Un recuerdo con brillo para acompañar la dedicatoria.">
+            <img src="images/OIP (11).jpg" alt="Imagen de la galería 12" loading="lazy" />
+          </button>
+          <button class="gallery-item" type="button" data-src="images/OIP (13).jpg" data-title="Momento tierno" data-caption="Una imagen extra para que la página se sienta más completa.">
+            <img src="images/OIP (13).jpg" alt="Imagen de la galería 13" loading="lazy" />
+          </button>
+          <button class="gallery-item" type="button" data-src="images/OIP (14).jpg" data-title="Destino brillante" data-caption="Otro destello bonito para cerrar la galería.">
+            <img src="images/OIP (14).jpg" alt="Imagen de la galería 14" loading="lazy" />
+          </button>
+        </div>
+      </section>
+
+      <section class="card videos-card">
+        <div class="section-heading">
+          <h2>Videos para ti</h2>
+          <p>Dos clips con Sonic, momentos suaves y colores para sentirte acompañada.</p>
+        </div>
+
+        <div class="videos-grid">
+          <article class="video-item">
+            <video id="videoOne" controls preload="metadata" poster="images/OIP.jpg">
+              <source src="images/DIA DE PLAYA  FANDUB Latino Sonadow.mp4" type="video/mp4" />
+              Tu navegador no soporta video.
+            </video>
+            <h3>Día de playa</h3>
+            <p>Una escena alegre y relajante para ver cuando quieras sonreír.</p>
+          </article>
+
+          <article class="video-item">
+            <video id="videoTwo" controls preload="metadata" poster="images/OIP (8).jpg">
+              <source src="images/REMEDIO PARA CALMARSE  FANDUB [Sonic x Shadow].mp4" type="video/mp4" />
+              Tu navegador no soporta video.
+            </video>
+            <h3>Remedio suave</h3>
+            <p>Un clip cálido y bonito para acompañar el momento.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="card highlight-card">
+        <div class="section-heading">
+          <h2>Detalles que me hacen sonreír</h2>
+          <p>Pequeños rincones pensados para que la página se sienta más romántica y viva.</p>
+        </div>
+
+        <div class="highlight-grid">
+          <article class="highlight-panel">
+            <span class="highlight-icon">💙</span>
+            <h3>Tu presencia</h3>
+            <p>Convierte cualquier espacio en algo cálido, bonito y lleno de sentido.</p>
+          </article>
+          <article class="highlight-panel">
+            <span class="highlight-icon">✨</span>
+            <h3>La energía Sonic</h3>
+            <p>Azul, brillo, velocidad y cariño para que todo tenga personalidad propia.</p>
+          </article>
+          <article class="highlight-panel">
+            <span class="highlight-icon">🌿</span>
+            <h3>Un lugar feliz</h3>
+            <p>La idea es que esta página se sienta como un refugio bonito cuando la abras.</p>
+          </article>
+          <article class="highlight-panel">
+            <span class="highlight-icon">🎵</span>
+            <h3>La música que abraza</h3>
+            <p>Un fondo suave que acompaña cada rincón sin quitarle protagonismo a la dedicatoria.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="card zone-card">
+        <div class="zone-copy">
+          <div class="zone-badge">Checkpoint del corazón</div>
+          <div class="section-heading">
+            <h2>Green Hill, pero contigo</h2>
+            <p>Quise que este cierre se sintiera como llegar a un lugar brillante, suave y nuestro.</p>
+          </div>
+        </div>
+
+        <div class="zone-grid">
+          <span><strong>01</strong> Fondo con vida</span>
+          <span><strong>02</strong> Interacción bonita</span>
+          <span><strong>03</strong> Recuerdos brillantes</span>
+          <span><strong>04</strong> Amor verdadero</span>
+        </div>
+
+        <div class="zone-finale">
+          <div class="zone-rings" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <p class="zone-note">
+            Si esta página fuera un nivel, yo elegiría quedarme aquí contigo para siempre.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="card footer-card">
+      <span class="footer-spark" aria-hidden="true">S</span>
+      <p>Hecho con todo mi amor para ti. Siempre eres mi mejor aventura.</p>
+      <small>Tú eres el nivel más bonito, el checkpoint más querido y el final que siempre quiero volver a jugar.</small>
+    </footer>
+  </div>
+
+  <audio id="bgAudio" src="images/Sonic The Hedgehog OST - Marble Zone.mp3" preload="auto" hidden></audio>
+  <script src="js/formulacion.js"></script>
+</body>
+</html>
